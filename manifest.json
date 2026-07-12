@@ -1,0 +1,37 @@
+{
+  "manifest_version": 3,
+  "name": "Bili Video Downloader",
+  "version": "0.1.0",
+  "description": "Extracts DASH video/audio streams from the current Bilibili video page and downloads them with the correct Referer header.",
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "downloads",
+    "declarativeNetRequest",
+    "storage"
+  ],
+  "host_permissions": [
+    "*://*.bilibili.com/*",
+    "*://*.bilivideo.com/*",
+    "*://*.bilivideo.cn/*",
+    "*://*.akamaized.net/*",
+    "*://*.szbdyd.com/*",
+    "*://*.hdslb.com/*"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Download this Bilibili video"
+  },
+  "content_security_policy": {
+    "extension_pages": "script-src 'self' 'wasm-unsafe-eval'; object-src 'self'"
+  },
+  "declarative_net_request": {
+    "rule_resources": [
+      {
+        "id": "referer_ruleset",
+        "enabled": true,
+        "path": "rules.json"
+      }
+    ]
+  }
+}
